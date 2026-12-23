@@ -1,0 +1,10 @@
+*.log
+*.err.log
+*.out.log
+keepalive-18766*
+certs/
+AntigravityH2KeepAlive/
+node_modules/
+__pycache__/
+.DS_Store
+Thumbs.db
