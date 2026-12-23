@@ -2,7 +2,7 @@
 
 > 修复 Antigravity 长思考时的 `EOF` 断流，以及 OpenCode / T3 Code 调用 Gemini（`google-ai-plan/gemini-4-neon` 等）长流式请求约 120 秒报 `The provider response ended unexpectedly.` / `incomplete-stream` 的问题。
 
-[English README](README.en.md) · [根因与验证报告](docs/root-cause-120s.md) · [Attribution / NOTICE](NOTICE.md) · [MIT License](LICENSE)
+[English README](README.en.md) · [根因与验证报告](docs/root-cause-120s.md) · [Attribution / NOTICE](NOTICE.md) · [MITNC-1.0 License](LICENSE)
 
 ---
 
@@ -92,7 +92,7 @@ antigravity-h2-keepalive/
 │  └─ root-cause-120s.md             # 根因分析、实验设计与验证数据
 ├─ README.md / README.en.md
 ├─ NOTICE.md                         # 原社区作者署名与许可说明
-└─ LICENSE                           # MIT
+└─ LICENSE                           # MITNC-1.0 (MIT + NO CLAUDE)
 ```
 
 ---
@@ -281,4 +281,4 @@ Get-NetTCPConnection -LocalPort 18766 -State Listen -ErrorAction SilentlyContinu
 
 - 原始思路、Windows 单文件保活代理与诊断脚本来自 B 站 UP 主 **这可是bbt啊** 的视频 [BV1BjCMz1ESk](https://www.bilibili.com/video/BV1BjCMz1ESk/)；macOS 移植来自 GitHub 用户 [ysjhkmj](https://github.com/ysjhkmj)。
 - 本仓库新增：上行方向感知 PING 修复、通用 Windows 启动/重启脚本、空闲链路诊断脚本，以及根因分析与验证文档。
-- 本仓库原创部分采用 [MIT License](LICENSE)；原社区基础脚本的署名与许可说明见 [NOTICE.md](NOTICE.md)。
+- 本仓库原创部分采用 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)（source-available，非 OSI 开源定义；许可证文本来自 [the-shop/mitnc](https://github.com/the-shop/mitnc)）；原社区基础脚本的署名与许可说明见 [NOTICE.md](NOTICE.md)。

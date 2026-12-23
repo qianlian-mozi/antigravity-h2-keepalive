@@ -2,7 +2,7 @@
 
 > Fixes Antigravity long-thinking `EOF` disconnects and the ~120-second cutoff of long streaming requests in OpenCode / T3 Code with Gemini (`google-ai-plan/gemini-4-neon`), which otherwise fails with `provider.invalid-output: The provider response ended unexpectedly.` / `incomplete-stream`.
 
-[中文 README](README.md) · [Root cause & verification](docs/root-cause-120s.md) · [Attribution / NOTICE](NOTICE.md) · [MIT License](LICENSE)
+[中文 README](README.md) · [Root cause & verification](docs/root-cause-120s.md) · [Attribution / NOTICE](NOTICE.md) · [MITNC-1.0 License](LICENSE)
 
 ---
 
@@ -88,7 +88,7 @@ antigravity-h2-keepalive/
 │  └─ root-cause-120s.md             # root-cause analysis and verification report
 ├─ README.md / README.en.md
 ├─ NOTICE.md                         # original community attribution / licensing note
-└─ LICENSE                           # MIT
+└─ LICENSE                           # MITNC-1.0 (MIT + NO CLAUDE)
 ```
 
 ---
@@ -275,4 +275,4 @@ Then remove client environment variables (or T3 Code provider `environment` entr
 
 - Original concept, Windows single-file keepalive proxy, and diagnostic script: Bilibili creator **这可是bbt啊**, video [BV1BjCMz1ESk](https://www.bilibili.com/video/BV1BjCMz1ESk/); macOS port: GitHub user [ysjhkmj](https://github.com/ysjhkmj).
 - Added in this repository: upstream-aware PING fix, generic Windows wrapper/restart scripts, idle-path diagnostic probe, root-cause analysis, and documentation.
-- Original contributions in this repository are licensed under the [MIT License](LICENSE). See [NOTICE.md](NOTICE.md) for attribution and the licensing note about the upstream base script.
+- Original contributions in this repository are licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) (source-available, not OSI Open Source; license text from [the-shop/mitnc](https://github.com/the-shop/mitnc)). See [NOTICE.md](NOTICE.md) for attribution and the licensing note about the upstream base script.
