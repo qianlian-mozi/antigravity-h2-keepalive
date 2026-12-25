@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 $port = 18766
 $dir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $listeners = @(Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue)
@@ -14,7 +14,18 @@ foreach ($l in $listeners) {
   }
 }
 if ($listeners.Count -gt 0) { Start-Sleep -Milliseconds 700 }
-Start-Process -FilePath "wscript.exe" -ArgumentList @("`"$dir\start_keepalive_hidden.vbs`"") -WindowStyle Hidden
+# Launch via WMI Win32_Process.Create so the new process is parented by WmiPrvSE, not by the
+# caller. If this script is invoked from an AI agent/IDE session (e.g. T3 Code), closing that
+# session and cleaning up its process tree will then no longer kill the keepalive proxy.
+# Note: launch cmd directly via WMI (not wscript) -- WScript.Shell.Run returns "Access denied"
+# inside a WMI-created process context.
+$launchCmd = "`"$env:SystemRoot\System32\cmd.exe`" /c `"`"$dir\start_keepalive_18766.cmd`"`""
+$wmi = Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{ CommandLine = $launchCmd }
+if ($wmi.ReturnValue -ne 0) {
+  Write-Host "[失败] WMI 启动保活代理返回 $($wmi.ReturnValue)（可能权限不足）"
+  exit 1
+}
+Write-Host "[启动] 已脱离调用进程树拉起保活代理（WMI，cmd PID $($wmi.ProcessId)）"
 Start-Sleep -Seconds 2
 $now = @(Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue)
 if ($now.Count -gt 0) {

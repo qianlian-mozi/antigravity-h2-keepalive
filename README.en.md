@@ -123,6 +123,8 @@ wscript.exe "$dir\start_keepalive_hidden.vbs"
 powershell -NoProfile -ExecutionPolicy Bypass -File "$dir\restart_keepalive_18766.ps1"
 ```
 
+> Note: `restart_keepalive_18766.ps1` launches the proxy via WMI (`Win32_Process.Create`), so the new process is parented by `WmiPrvSE` rather than the caller's process tree. If you trigger a restart from inside an IDE/agent session (e.g. T3 Code), closing or archiving that session later (which cleans up its process tree) will no longer kill the keepalive proxy. If WMI is restricted (permission error), fall back to `wscript.exe "$dir\start_keepalive_hidden.vbs"` or run `start_keepalive_18766.cmd` in the foreground.
+
 If your proxy is not on `127.0.0.1:7897`:
 
 ```powershell

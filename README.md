@@ -129,6 +129,8 @@ wscript.exe "$dir\start_keepalive_hidden.vbs"
 powershell -NoProfile -ExecutionPolicy Bypass -File "$dir\restart_keepalive_18766.ps1"
 ```
 
+> 提示：`restart_keepalive_18766.ps1` 通过 WMI（`Win32_Process.Create`）拉起代理，新进程父级为 `WmiPrvSE`，不挂在当前调用方的进程树下。这样即使从 T3 Code 等 IDE/Agent 会话内触发重启，之后关闭/归档该会话（进程树清理）也不会连带杀掉保活代理。若 WMI 受限（返回权限错误），可改用 `wscript.exe "$dir\start_keepalive_hidden.vbs"` 或前台 `start_keepalive_18766.cmd` 启动。
+
 如果代理不在 `127.0.0.1:7897`，直接运行脚本并传参（`start_keepalive_18766.cmd` 也支持追加参数）：
 
 ```powershell
